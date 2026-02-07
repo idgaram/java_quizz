@@ -5,7 +5,16 @@ public class QuestionService {
     Question[] questions = new Question[5];
     int score = 0;
 
-    Scanner scanner = new Scanner(System.in);
+    Scanner scanner;
+
+    public QuestionService() {
+        this(new Scanner(System.in));
+    }
+
+    public QuestionService(Scanner scanner) {
+        this.scanner = scanner;
+        initQuestions();
+    }
 
     private int readAnswer(Scanner scanner){
         while (true){
@@ -33,15 +42,15 @@ public class QuestionService {
      * defining questions
      */
 
-    public void displayQuestions() {
-
+    private void initQuestions() {
         questions[0] = new Question(1, "WHAT1", new String[]{"java", "cpp", "csharp", "python"}, 1);
         questions[1] = new Question(2, "What2", new String[]{"java", "cpp", "csharp", "python"}, 2);
         questions[2] = new Question(3, "What3", new String[]{"java", "cpp", "csharp", "python"}, 3);
         questions[3] = new Question(4, "What4", new String[]{"java", "cpp", "csharp", "python"}, 4);
-        questions[4] = new Question(5, "What5", new String[]{"java", "cpp", "csharp", "python"}, 5);
+        questions[4] = new Question(5, "What5", new String[]{"java", "cpp", "csharp", "python"}, 4);
+    }
 
-
+    public void displayQuestions() {
         /**
          * the game begins
          first - checking for user status
@@ -118,6 +127,7 @@ public class QuestionService {
 //      actions if user is player
 
             else if (userStatus.equals("PLAYER")) {
+                score = 0; // Reset score for new game
                 for (int i = 0; i < 5; i++) {
                     System.out.println("lets get started then ! here is question n°" + i + "  :");
                     System.out.println(questions[i].getQuestion());
